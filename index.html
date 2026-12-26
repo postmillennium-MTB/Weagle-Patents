@@ -306,7 +306,7 @@ function countdownHTML(p){
   if(!d)return'';
   const cd=getCountdown(d);
   if(!cd)return'';
-  if(cd.expired)return'<span class="cdown expired-inline">EXPIRED</span>';
+  if(cd.expired||p.status==='expired')return'<span class="cdown expired-inline">EXPIRED</span>';
   return `<span class="cdown ${cd.soon?'soon':'future'}">⏱ ${cd.text}</span>`;
 }
 
@@ -532,7 +532,7 @@ function renderGrid(){
 function renderExpiryBanner(){
   const now=new Date();
   const upcoming=PATENTS.map(p=>({p,d:parseExpiry(p.expires)}))
-    .filter(x=>x.d&&x.d>now)
+    .filter(x=>x.d&&x.d>now&&effectiveStatus(x.p)!=='expired')   // some lapsed early
     .sort((a,b)=>a.d-b.d).slice(0,3);
   if(!upcoming.length){document.getElementById('eb-next').innerHTML='';return;}
   document.getElementById('eb-next').innerHTML='NEXT TO EXPIRE: '+upcoming.map(x=>{
@@ -607,7 +607,7 @@ function buildHistSVG(txm,tx,bo,ac){
 
 function buildGanttSVG(txm,tx,bo,ac){
   const W=820,LP=175,RP=18,TP=38,BP=28,CW=W-LP-RP;
-  const YS=2003,YE=2044,YR=YE-YS,TODAY=2026+5/12,RH=26,RG=5,ROWS=GANTT.length,H=TP+ROWS*(RH+RG)+BP;
+  const YS=2003,YE=2044,YR=YE-YS,TODAY=new Date().getFullYear()+new Date().getMonth()/12,RH=26,RG=5,ROWS=GANTT.length,H=TP+ROWS*(RH+RG)+BP;
   const toX=y=>LP+((y-YS)/YR)*CW;
   let s='';
   for(let y=2006;y<=2042;y+=3){
