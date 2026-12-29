@@ -267,7 +267,7 @@ This catalog is compiled from publicly available USPTO and Google Patents record
 Widget code, design, and editorial content:
 
 ```
-© RedFoxRun / PostMillennium MTB, 2026
+© 2026 Post Millennium Renaissance. All rights reserved. Patent documents and third-party images are not covered.
 ```
 
 You're welcome to fork and adapt this widget for other inventor portfolios or patent catalogs. A credit link back to `postmillennium-mtb.github.io` is appreciated but not required.
